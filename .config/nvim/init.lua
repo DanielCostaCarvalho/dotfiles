@@ -404,6 +404,7 @@ require("lazy").setup({
           }),
           null_ls.builtins.diagnostics.credo,
           null_ls.builtins.formatting.mix,
+          null_ls.builtins.formatting.gofmt,
         },
         on_attach = function(client, bufnr)
           if client.supports_method("textDocument/formatting") then
