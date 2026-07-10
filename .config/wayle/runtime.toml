@@ -1,0 +1,46 @@
+[bar]
+scale = 0.8999999761581421
+
+[[bar.layout]]
+monitor = "*"
+show = true
+left = [
+    "hyprland-workspaces",
+    "media",
+    "idle-inhibit",
+    "hyprsunset",
+]
+center = ["window-title"]
+right = [
+    "notifications",
+    "network",
+    "volume",
+    "ram",
+    "cpu",
+    "clock",
+]
+
+[styling.palette]
+bg = "#eff1f5"
+surface = "#e6e9ef"
+elevated = "#dce0e8"
+fg = "#4c4f69"
+fg-muted = "#5c5f77"
+primary = "#7287fd"
+red = "#d20f39"
+yellow = "#df8e1d"
+green = "#40a02b"
+blue = "#1e66f5"
+
+[modules.clock]
+format = "%H:%M %d/%m/%Y"
+
+[modules.hyprland-workspaces]
+workspace-padding = 1.0
+
+[modules.ram]
+format = "{{ used_gib }}GiB/{{available_gib}}GiB"
+
+[modules.volume]
+scroll-up = "wayle audio output-volume +1"
+scroll-down = "wayle audio output-volume -1"
