@@ -688,438 +688,410 @@ vim.api.nvim_create_autocmd("TermClose", {
 
 local wk = require("which-key")
 
-wk.register({
-  ["<leader>"] = {
-    ["<leader>"] = {
-      "<cmd>Telescope find_files<cr>",
-      "Find File",
-    },
-    d = {
-      name = "+debugger",
-      i = { "<cmd>DapNew<cr>", "[I]nit debug" },
-      b = { "<cmd>DapToggleBreakpoint<cr>", "toggle [B]reakpointg" },
-      c = { "<cmd>DapContinue<cr>", "[C]ontinue debug" },
-      j = { "<cmd>DapStepInto<cr>", "Step Into" },
-      k = { "<cmd>DapStepOut<cr>", "Step Out" },
-      l = { "<cmd>DapStepOver<cr>", "Step Over" },
-      t = { "<cmd>DapTerminate<cr>", "[T]erminate debug" },
-      u = {
-        name = "+ui",
-        o = {
-          function()
-            require("dapui").open()
-          end,
-          "[O]pen debug ui",
-        },
-        c = {
-          function()
-            require("dapui").close()
-          end,
-          "[C]lose debug ui",
-        },
-      },
-    },
-    b = {
-      name = "+buffer",
-      a = { "<cmd>Telescope buffers<cr>", "List [A]ll" },
-      k = { "<cmd>bdelete<cr>", "[K]ill" },
-      c = {
-        name = "+close",
-        c = { "<cmd>bdelete<cr>", "Close [C]urrent" },
-      },
-      L = { "<cmd>Telescope buffers<cr>", "[L]ist all" },
-    },
-    f = {
-      name = "+file",
-      f = { "<cmd>Telescope find_files<cr>", "[F]ind File" },
-      r = { "<cmd>Telescope oldfiles<cr>", "Open [R]ecent File" },
-      n = { "<cmd>enew<cr>", "[N]ew File" },
-    },
-    o = {
-      name = "+open",
-      p = { "<cmd>NvimTreeToggle<cr>", "[P]roject sidebar" },
-      t = {
-        function()
-          select_term(1)
-        end,
-        "[T]erminal",
-      },
-    },
-    g = {
-      name = "+git",
-      g = { "<cmd>Neogit<cr>", "Open neogit" },
-    },
-    P = { "<cmd>Lazy<cr>", "Plugins" },
-    p = {
-      name = "+Projects",
-      p = { "<cmd>Telescope projects<cr>", "Open [P]roject" },
-      s = { "<cmd>Telescope live_grep<cr>", "[S]earch in project" },
-      f = { "<cmd>Telescope find_files<cr>", "Find [F]ile" },
-    },
-    r = {
-      name = "+Rest",
-      r = { "<Plug>RestNvim", "[R]un request" },
-      p = { "<Plug>RestNvimPreview", "[P]preview request" },
-      l = { "<Plug>RestNvimLast", "run [L]ast request" },
-    },
-    s = {
-      name = "+Search",
-      p = { "<cmd>Telescope projects<cr>", "Open [P]roject" },
-      f = { "<cmd>Telescope find_files<cr>", "Find [F]ile" },
-      s = { "<cmd>Telescope live_grep<cr>", "[S]earch in project" },
-      w = { "<cmd>Telescope grep_string<cr>", "Search [W]ord in Project" },
-      r = { [[:%s/\<<C-r><C-w>\>/<C-r><C-w>/gI<Left><Left><Left>]], "Search and [R]eplace" },
-    },
-    h = {
-      name = "+Harpoon",
-      a = {
-        function()
-          harpoon:list():add()
-        end,
-        "[A]dd file",
-      },
-      m = {
-        function()
-          harpoon.ui:toggle_quick_menu(harpoon:list())
-        end,
-        "Toggle [M]enu",
-      },
-      h = {
-        function()
-          harpoon:list():prev({ ui_nav_wrap = true })
-        end,
-        "Navigate to prev",
-      },
-      l = {
-        function()
-          harpoon:list():next({ ui_nav_wrap = true })
-        end,
-        "Navigate to next",
-      },
-      n = {
-        name = "+Navigate",
-        q = {
-          function()
-            harpoon:list():select(1)
-          end,
-          "Navigate to 1",
-        },
-        w = {
-          function()
-            harpoon:list():select(2)
-          end,
-          "Navigate to 2",
-        },
-        e = {
-          function()
-            harpoon:list():select(3)
-          end,
-          "Navigate to 3",
-        },
-        r = {
-          function()
-            harpoon:list():select(4)
-          end,
-          "Navigate to 4",
-        },
-        t = {
-          function()
-            harpoon:list():select(5)
-          end,
-          "Navigate to 5",
-        },
-        y = {
-          function()
-            harpoon:list():select(6)
-          end,
-          "Navigate to 6",
-        },
-        u = {
-          function()
-            harpoon:list():select(7)
-          end,
-          "Navigate to 7",
-        },
-        i = {
-          function()
-            harpoon:list():select(8)
-          end,
-          "Navigate to 8",
-        },
-        o = {
-          function()
-            harpoon:list():select(9)
-          end,
-          "Navigate to 9",
-        },
-        p = {
-          function()
-            harpoon:list():select(10)
-          end,
-          "Navigate to 10",
-        },
-      },
-      s = { "<cmd>Telescope harpoon marks<cr>", "[S]how marks" },
-      t = {
-        name = "+Terminal",
-        m = {
-          function()
-            harpoon.ui:toggle_quick_menu(harpoon:list("terms"))
-          end,
-          "Toggle [M]enu",
-        },
-        q = {
-          function()
-            select_term(1)
-          end,
-          "Open Terminal 1",
-        },
-        w = {
-          function()
-            select_term(2)
-          end,
-          "Open Terminal 2",
-        },
-        e = {
-          function()
-            select_term(3)
-          end,
-          "Open Terminal 3",
-        },
-        r = {
-          function()
-            select_term(4)
-          end,
-          "Open Terminal 4",
-        },
-        t = {
-          function()
-            select_term(5)
-          end,
-          "Open Terminal 5",
-        },
-        y = {
-          function()
-            select_term(6)
-          end,
-          "Open Terminal 6",
-        },
-        u = {
-          function()
-            select_term(7)
-          end,
-          "Open Terminal 7",
-        },
-        i = {
-          function()
-            select_term(8)
-          end,
-          "Open Terminal 8",
-        },
-        o = {
-          function()
-            select_term(9)
-          end,
-          "Open Terminal 9",
-        },
-        p = {
-          function()
-            select_term(10)
-          end,
-          "Open Terminal 10",
-        },
-      },
-    },
-    m = {
-      name = "+Marks",
-      a = {
-        "<cmd>RecallMark<CR>",
-        "[A]dd Mark",
-      },
-      d = {
-        "<cmd>RecallUnmark<CR>",
-        "[D]elete Mark",
-      },
-      m = {
-        "<cmd>RecallToggle<CR>",
-        "Toggle [M]ark",
-      },
-      t = {
-        "<cmd>RecallToggle<CR>",
-        "[T]oggle Mark",
-      },
-      n = {
-        "<cmd>RecallNext<CR>",
-        "Go to [N]ext Mark",
-      },
-      p = {
-        "<cmd>RecallPrevious<CR>",
-        "Go to [P]revious Mark",
-      },
-      c = {
-        "<cmd>RecallClear<CR>",
-        "[C]lear Marks",
-      },
-      l = {
-        "<cmd>Telescope recall<CR>",
-        "[L]ist Marks",
-      },
-    },
-    l = {
-      name = "+LSP",
-      m = { "<cmd>Mason<cr>", "[M]anage LSP" },
-      a = { "<cmd>lua vim.lsp.buf.code_action()<cr>", "Code [A]ctions" },
-      r = { "<cmd>Telescope lsp_references<cr>", "Show [R]eferences" },
-      i = { "<cmd>Telescope lsp_implementations<cr>", "Show [I]mplementation" },
-      e = {
-        function()
-          vim.diagnostic.open_float()
-        end,
-        "Show [E]rror",
-      },
-      f = {
-        function()
-          vim.lsp.buf.format({
-            bufnr = bufnr,
-            filter = function(client)
-              return client.name == "null-ls"
-            end,
-          })
-        end,
-        "[F]ormat code",
-      },
-      c = { "<cmd>lua vim.lsp.buf.rename()<cr>", "[C]hange name" },
-      h = {
-        function()
-          vim.lsp.buf.hover()
-        end,
-        "[H]over code",
-      },
-      s = { "<cmd>lua vim.lsp.buf.signature_help()<cr>", "[S]ignature help" },
-      d = { "<cmd>Telescope diagnostics<cr>", "Show [D]iagnostics" },
-      p = { "<cmd>Telescope spell_suggest<cr>", "Show s[P]ell sugestions" },
-    },
-    v = {
-      name = "+Visual",
-      c = { "<cmd>Telescope colorscheme<cr>", "Select [C]olorscheme" },
-      l = { "<cmd>set background=light<cr>", "Set [L]ight background" },
-      d = { "<cmd>set background=dark<cr>", "Set [D]ark background" },
-    },
-    n = {
-      name = "+Notes",
-      n = {
-        "+New note",
-        n = {
-          function()
-            require("zk.commands").get("ZkNew")({ title = vim.fn.input("Título: ") })
-          end,
-          "[N]ew note",
-        },
-        z = {
-          "+Zettelkasten",
-          f = {
-            function()
-              require("zk.commands").get("ZkNew")({ dir = "fleeting", title = vim.fn.input("Título: ") })
-            end,
-            "New [F]leeting note",
-          },
-          r = {
-            function()
-              require("zk.commands").get("ZkNew")({ dir = "raw", title = vim.fn.input("Título: ") })
-            end,
-            "New [R]aw highlight",
-          },
-          l = {
-            function()
-              require("zk.commands").get("ZkNew")({
-                dir = "literature",
-                title = vim.fn.input("Título: "),
-              })
-            end,
-            "New [L]iterature note",
-          },
-          m = {
-            function()
-              require("zk.commands").get("ZkNew")({ dir = "maybe", title = vim.fn.input("Título: ") })
-            end,
-            "New [M]aybe note",
-          },
-          p = {
-            function()
-              require("zk.commands").get("ZkNew")({ dir = "permanent", title = vim.fn.input("Título: ") })
-            end,
-            "New [P]ermanent note",
-          },
-        },
-        j = {
-          "+Journal",
-          d = {
-            function()
-              require("zk.commands").get("ZkNew")({ dir = "journal/daily", date = "today" })
-            end,
-            "New [D]aily note",
-          },
-          m = {
-            function()
-              require("zk.commands").get("ZkNew")({ dir = "journal/monthly", date = "today" })
-            end,
-            "New [m]onthly note",
-          },
-        },
-        s = {
-          "+Study",
-          w = {
-            function()
-              require("zk.commands").get("ZkNew")({ dir = "work", title = vim.fn.input("Título: ") })
-            end,
-            "New [W]ork note",
-          },
-          l = {
-            function()
-              require("zk.commands").get("ZkNew")({
-                dir = "latim",
-                extra = { tags = "#latim #gramatica" },
-                title = vim.fn.input("Título: "),
-              })
-            end,
-            "New [l]atim note",
-          },
-          j = {
-            function()
-              require("zk.commands").get("ZkNew")({
-                dir = "jiu-jitsu",
-                extra = { tags = "#jiu-jitsu#" },
-                title = vim.fn.input("Título: "),
-              })
-            end,
-            "New [J]iu-jitsu note",
-          },
-        },
-      },
-      s = { "<cmd>ZkNotes<cr>", "[S]earch note" },
-      r = {
-        name = "+repository",
-        c = {
-          function()
-            vim.fn.system("zk save")
-          end,
-          "[C]ommit changes",
-        },
-        s = {
-          function()
-            vim.fn.system("zk ss")
-          end,
-          "[S]ave and [S]ync repository",
-        },
-        u = {
-          function()
-            vim.fn.system("zk sync")
-          end,
-          "[U]pdate repository",
-        },
-      },
-    },
+wk.add({
+  { "<leader><leader>", "<cmd>Telescope find_files<cr>", desc = "Find File" },
+  { "<leader>P",        "<cmd>Lazy<cr>",                 desc = "Plugins" },
+  { "<leader>b",        group = "buffer" },
+  { "<leader>bL",       "<cmd>Telescope buffers<cr>",    desc = "[L]ist all" },
+  { "<leader>ba",       "<cmd>Telescope buffers<cr>",    desc = "List [A]ll" },
+  { "<leader>bc",       group = "close" },
+  { "<leader>bcc",      "<cmd>bdelete<cr>",              desc = "Close [C]urrent" },
+  { "<leader>bk",       "<cmd>bdelete<cr>",              desc = "[K]ill" },
+  { "<leader>d",        group = "debugger" },
+  { "<leader>db",       "<cmd>DapToggleBreakpoint<cr>",  desc = "toggle [B]reakpointg" },
+  { "<leader>dc",       "<cmd>DapContinue<cr>",          desc = "[C]ontinue debug" },
+  { "<leader>di",       "<cmd>DapNew<cr>",               desc = "[I]nit debug" },
+  { "<leader>dj",       "<cmd>DapStepInto<cr>",          desc = "Step Into" },
+  { "<leader>dk",       "<cmd>DapStepOut<cr>",           desc = "Step Out" },
+  { "<leader>dl",       "<cmd>DapStepOver<cr>",          desc = "Step Over" },
+  { "<leader>dt",       "<cmd>DapTerminate<cr>",         desc = "[T]erminate debug" },
+  { "<leader>du",       group = "ui" },
+  {
+    "<leader>duc",
+    function()
+      require("dapui").close()
+    end,
+    desc = "[C]lose debug ui"
   },
+  {
+    "<leader>duo",
+    function()
+      require("dapui").open()
+    end,
+    desc = "[O]pen debug ui"
+  },
+  { "<leader>f",  group = "file" },
+  { "<leader>ff", "<cmd>Telescope find_files<cr>", desc = "[F]ind File" },
+  { "<leader>fn", "<cmd>enew<cr>",                 desc = "[N]ew File" },
+  { "<leader>fr", "<cmd>Telescope oldfiles<cr>",   desc = "Open [R]ecent File" },
+  { "<leader>g",  group = "git" },
+  { "<leader>gg", "<cmd>Neogit<cr>",               desc = "Open neogit" },
+  { "<leader>h",  group = "Harpoon" },
+  {
+    "<leader>ha",
+    function()
+      harpoon:list():add()
+    end,
+    desc = "[A]dd file"
+  },
+  {
+    "<leader>hh",
+    function()
+      harpoon:list():prev({ ui_nav_wrap = true })
+    end,
+    desc = "Navigate to prev"
+  },
+  {
+    "<leader>hl",
+    function()
+      harpoon:list():next({ ui_nav_wrap = true })
+    end,
+    desc = "Navigate to next"
+  },
+  {
+    "<leader>hm",
+    function()
+      harpoon.ui:toggle_quick_menu(harpoon:list())
+    end,
+    desc = "Toggle [M]enu"
+  },
+  { "<leader>hn", group = "Navigate" },
+  {
+    "<leader>hne",
+    function()
+      harpoon:list():select(3)
+    end,
+    desc = "Navigate to 3"
+  },
+  {
+    "<leader>hni",
+    function()
+      harpoon:list():select(8)
+    end,
+    desc = "Navigate to 8"
+  },
+  {
+    "<leader>hno",
+    function()
+      harpoon:list():select(9)
+    end,
+    desc = "Navigate to 9"
+  },
+  {
+    "<leader>hnp",
+    function()
+      harpoon:list():select(10)
+    end,
+    desc = "Navigate to 10"
+  },
+  {
+    "<leader>hnq",
+    function()
+      harpoon:list():select(1)
+    end,
+    desc = "Navigate to 1"
+  },
+  {
+    "<leader>hnr",
+    function()
+      harpoon:list():select(4)
+    end,
+    desc = "Navigate to 4"
+  },
+  {
+    "<leader>hnt",
+    function()
+      harpoon:list():select(5)
+    end,
+    desc = "Navigate to 5"
+  },
+  {
+    "<leader>hnu",
+    function()
+      harpoon:list():select(7)
+    end,
+    desc = "Navigate to 7"
+  },
+  {
+    "<leader>hnw",
+    function()
+      harpoon:list():select(2)
+    end,
+    desc = "Navigate to 2"
+  },
+  {
+    "<leader>hny",
+    function()
+      harpoon:list():select(6)
+    end,
+    desc = "Navigate to 6"
+  },
+  { "<leader>hs", "<cmd>Telescope harpoon marks<cr>", desc = "[S]how marks" },
+  { "<leader>ht", group = "Terminal" },
+  {
+    "<leader>hte",
+    function()
+      select_term(3)
+    end,
+    desc = "Open Terminal 3"
+  },
+  {
+    "<leader>hti",
+    function()
+      select_term(8)
+    end,
+    desc = "Open Terminal 8"
+  },
+  {
+    "<leader>htm",
+    function()
+      harpoon.ui:toggle_quick_menu(harpoon:list("terms"))
+    end,
+    desc = "Toggle [M]enu"
+  },
+  {
+    "<leader>hto",
+    function()
+      select_term(9)
+    end,
+    desc = "Open Terminal 9"
+  },
+  {
+    "<leader>htp",
+    function()
+      select_term(10)
+    end,
+    desc = "Open Terminal 10"
+  },
+  {
+    "<leader>htq",
+    function()
+      select_term(1)
+    end,
+    desc = "Open Terminal 1"
+  },
+  {
+    "<leader>htr",
+    function()
+      select_term(4)
+    end,
+    desc = "Open Terminal 4"
+  },
+  {
+    "<leader>htt",
+    function()
+      select_term(5)
+    end,
+    desc = "Open Terminal 5"
+  },
+  {
+    "<leader>htu",
+    function()
+      select_term(7)
+    end,
+    desc = "Open Terminal 7"
+  },
+  {
+    "<leader>htw",
+    function()
+      select_term(2)
+    end,
+    desc = "Open Terminal 2"
+  },
+  {
+    "<leader>hty",
+    function()
+      select_term(6)
+    end,
+    desc = "Open Terminal 6"
+  },
+  { "<leader>l",  group = "LSP" },
+  { "<leader>la", "<cmd>lua vim.lsp.buf.code_action()<cr>", desc = "Code [A]ctions" },
+  { "<leader>lc", "<cmd>lua vim.lsp.buf.rename()<cr>",      desc = "[C]hange name" },
+  { "<leader>ld", "<cmd>Telescope diagnostics<cr>",         desc = "Show [D]iagnostics" },
+  {
+    "<leader>le",
+    function()
+      vim.diagnostic.open_float()
+    end,
+    desc = "Show [E]rror"
+  },
+  {
+    "<leader>lf",
+    function()
+      vim.lsp.buf.format({
+        bufnr = bufnr,
+        filter = function(client)
+          return client.name == "null-ls"
+        end,
+      })
+    end,
+    desc = "[F]ormat code"
+  },
+  {
+    "<leader>lh",
+    function()
+      vim.lsp.buf.hover()
+    end,
+    desc = "[H]over code"
+  },
+  { "<leader>li",  "<cmd>Telescope lsp_implementations<cr>",    desc = "Show [I]mplementation" },
+  { "<leader>lm",  "<cmd>Mason<cr>",                            desc = "[M]anage LSP" },
+  { "<leader>lp",  "<cmd>Telescope spell_suggest<cr>",          desc = "Show s[P]ell sugestions" },
+  { "<leader>lr",  "<cmd>Telescope lsp_references<cr>",         desc = "Show [R]eferences" },
+  { "<leader>ls",  "<cmd>lua vim.lsp.buf.signature_help()<cr>", desc = "[S]ignature help" },
+  { "<leader>m",   group = "Marks" },
+  { "<leader>ma",  "<cmd>RecallMark<CR>",                       desc = "[A]dd Mark" },
+  { "<leader>mc",  "<cmd>RecallClear<CR>",                      desc = "[C]lear Marks" },
+  { "<leader>md",  "<cmd>RecallUnmark<CR>",                     desc = "[D]elete Mark" },
+  { "<leader>ml",  "<cmd>Telescope recall<CR>",                 desc = "[L]ist Marks" },
+  { "<leader>mm",  "<cmd>RecallToggle<CR>",                     desc = "Toggle [M]ark" },
+  { "<leader>mn",  "<cmd>RecallNext<CR>",                       desc = "Go to [N]ext Mark" },
+  { "<leader>mp",  "<cmd>RecallPrevious<CR>",                   desc = "Go to [P]revious Mark" },
+  { "<leader>mt",  "<cmd>RecallToggle<CR>",                     desc = "[T]oggle Mark" },
+  { "<leader>n",   group = "Notes" },
+  { "<leader>nn",  desc = "+New note" },
+  { "<leader>nnj", desc = "+Journal" },
+  {
+    "<leader>nnjd",
+    function()
+      require("zk.commands").get("ZkNew")({ dir = "journal/daily", date = "today" })
+    end,
+    desc = "New [D]aily note"
+  },
+  {
+    "<leader>nnjm",
+    function()
+      require("zk.commands").get("ZkNew")({ dir = "journal/monthly", date = "today" })
+    end,
+    desc = "New [m]onthly note"
+  },
+  {
+    "<leader>nnn",
+    function()
+      require("zk.commands").get("ZkNew")({ title = vim.fn.input("Título: ") })
+    end,
+    desc = "[N]ew note"
+  },
+  { "<leader>nns", desc = "+Study" },
+  {
+    "<leader>nnsj",
+    function()
+      require("zk.commands").get("ZkNew")({
+        dir = "jiu-jitsu",
+        extra = { tags = "#jiu-jitsu#" },
+        title = vim.fn.input("Título: "),
+      })
+    end,
+    desc = "New [J]iu-jitsu note"
+  },
+  {
+    "<leader>nnsl",
+    function()
+      require("zk.commands").get("ZkNew")({
+        dir = "latim",
+        extra = { tags = "#latim #gramatica" },
+        title = vim.fn.input("Título: "),
+      })
+    end,
+    desc = "New [l]atim note"
+  },
+  {
+    "<leader>nnsw",
+    function()
+      require("zk.commands").get("ZkNew")({ dir = "work", title = vim.fn.input("Título: ") })
+    end,
+    desc = "New [W]ork note"
+  },
+  { "<leader>nnz", desc = "+Zettelkasten" },
+  {
+    "<leader>nnzf",
+    function()
+      require("zk.commands").get("ZkNew")({ dir = "fleeting", title = vim.fn.input("Título: ") })
+    end,
+    desc = "New [F]leeting note"
+  },
+  {
+    "<leader>nnzl",
+    function()
+      require("zk.commands").get("ZkNew")({
+        dir = "literature",
+        title = vim.fn.input("Título: "),
+      })
+    end,
+    desc = "New [L]iterature note"
+  },
+  {
+    "<leader>nnzm",
+    function()
+      require("zk.commands").get("ZkNew")({ dir = "maybe", title = vim.fn.input("Título: ") })
+    end,
+    desc = "New [M]aybe note"
+  },
+  {
+    "<leader>nnzp",
+    function()
+      require("zk.commands").get("ZkNew")({ dir = "permanent", title = vim.fn.input("Título: ") })
+    end,
+    desc = "New [P]ermanent note"
+  },
+  {
+    "<leader>nnzr",
+    function()
+      require("zk.commands").get("ZkNew")({ dir = "raw", title = vim.fn.input("Título: ") })
+    end,
+    desc = "New [R]aw highlight"
+  },
+  { "<leader>nr", group = "repository" },
+  {
+    "<leader>nrc",
+    function()
+      vim.fn.system("zk save")
+    end,
+    desc = "[C]ommit changes"
+  },
+  {
+    "<leader>nrs",
+    function()
+      vim.fn.system("zk ss")
+    end,
+    desc = "[S]ave and [S]ync repository"
+  },
+  {
+    "<leader>nru",
+    function()
+      vim.fn.system("zk sync")
+    end,
+    desc = "[U]pdate repository"
+  },
+  { "<leader>ns", "<cmd>ZkNotes<cr>",        desc = "[S]earch note" },
+  { "<leader>o",  group = "open" },
+  { "<leader>op", "<cmd>NvimTreeToggle<cr>", desc = "[P]roject sidebar" },
+  {
+    "<leader>ot",
+    function()
+      select_term(1)
+    end,
+    desc = "[T]erminal"
+  },
+  { "<leader>p",  group = "Projects" },
+  { "<leader>pf", "<cmd>Telescope find_files<cr>",                        desc = "Find [F]ile" },
+  { "<leader>pp", "<cmd>Telescope projects<cr>",                          desc = "Open [P]roject" },
+  { "<leader>ps", "<cmd>Telescope live_grep<cr>",                         desc = "[S]earch in project" },
+  { "<leader>r",  group = "Rest" },
+  { "<leader>rl", "<Plug>RestNvimLast",                                   desc = "run [L]ast request" },
+  { "<leader>rp", "<Plug>RestNvimPreview",                                desc = "[P]preview request" },
+  { "<leader>rr", "<Plug>RestNvim",                                       desc = "[R]un request" },
+  { "<leader>s",  group = "Search" },
+  { "<leader>sf", "<cmd>Telescope find_files<cr>",                        desc = "Find [F]ile" },
+  { "<leader>sp", "<cmd>Telescope projects<cr>",                          desc = "Open [P]roject" },
+  { "<leader>sr", ":%s/\\<<C-r><C-w>\\>/<C-r><C-w>/gI<Left><Left><Left>", desc = "Search and [R]eplace" },
+  { "<leader>ss", "<cmd>Telescope live_grep<cr>",                         desc = "[S]earch in project" },
+  { "<leader>sw", "<cmd>Telescope grep_string<cr>",                       desc = "Search [W]ord in Project" },
+  { "<leader>v",  group = "Visual" },
+  { "<leader>vc", "<cmd>Telescope colorscheme<cr>",                       desc = "Select [C]olorscheme" },
+  { "<leader>vd", "<cmd>set background=dark<cr>",                         desc = "Set [D]ark background" },
+  { "<leader>vl", "<cmd>set background=light<cr>",                        desc = "Set [L]ight background" },
 })
 
 require("telescope").load_extension("projects")
