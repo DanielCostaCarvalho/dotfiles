@@ -9,3 +9,7 @@ end
 starship init fish | source
 mise activate fish | source
 # source "$HOME/.cargo/env.fish"
+
+# uv
+fish_add_path "/home/daniel/.local/bin"
+fish_add_path "/home/daniel/.config/composer/vendor/bin"

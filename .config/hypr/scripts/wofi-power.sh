@@ -4,7 +4,7 @@ set -e
 
 menu=('Exit' 'Lock' 'Reboot' 'Poweroff')
 comandos=(
-  'hyprctl dispatch exit'
+  'hyprctl dispatch "hl.dsp.exit()"'
   'loginctl lock-session'
   'systemctl reboot'
   'systemctl poweroff'

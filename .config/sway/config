@@ -14,12 +14,15 @@ set $down j
 set $up k
 set $right l
 # Your preferred terminal emulator
-set $term ghostty
+# set $term ghostty
+set $term kitty
 # Your preferred application launcher
 # Note: pass the final command to swaymsg so that the resulting window can be opened
 # on the original workspace that the command was run on.
 # set $menu dmenu_path | dmenu | xargs swaymsg exec --
-set $menu wofi --show drun -i
+# set $menu wofi --show drun -i
+set $menu noctalia msg panel-toggle launcher
+set $power noctalia msg panel-toggle session
 
 include /etc/sway/config-vars.d/*
 
@@ -34,8 +37,9 @@ include /etc/sway/config-vars.d/*
 #   output HDMI-A-1 resolution 1920x1080 position 1920,0
 #
 # You can get the names of your outputs by running: swaymsg -t get_outputs
-output DP-1 resolution 1366x768 position 0,0
-output HDMI-A-1 resolution 1360x768 position 1366,0
+output HDMI-A-1 resolution 1920x1080 position 0,0
+output DP-3 resolution --custom 1920x1080 position 1920,0
+output DP-2 resolution 1920x1080 position 3840,0
 
 ### Idle configuration
 #
@@ -53,6 +57,8 @@ exec /usr/lib/polkit-gnome/polkit-gnome-authentication-agent-1
 # exec /usr/bin/lxpolkit
 
 exec swaync
+
+exec noctalia
 
 ### Input configuration
 input type:keyboard {
@@ -85,18 +91,19 @@ input type:keyboard {
 
     # Shutdown menu
     # bindsym $mod+Shift+p exec wlogout
-    mode "(E)xit Logout, (L)ock, (R)eboot, (P)oweroff" {
-        bindsym r exec systemctl reboot
-        bindsym e exit
-        bindsym l exec swaylock; mode "default"
-        bindsym p exec systemctl poweroff
-
-        # back to normal: Enter or Escape
-        bindsym Escape mode "default"
-        bindsym Return mode "default"
-    }
-
-    bindsym $mod+Shift+p mode "(E)xit Logout, (L)ock, (R)eboot, (P)oweroff"
+    # mode "(E)xit Logout, (L)ock, (R)eboot, (P)oweroff" {
+    #     bindsym r exec systemctl reboot
+    #     bindsym e exit
+    #     bindsym l exec swaylock; mode "default"
+    #     bindsym p exec systemctl poweroff
+    #
+    #     # back to normal: Enter or Escape
+    #     bindsym Escape mode "default"
+    #     bindsym Return mode "default"
+    # }
+    #
+    # bindsym $mod+Shift+p mode "(E)xit Logout, (L)ock, (R)eboot, (P)oweroff"
+    bindsym $mod+Shift+p exec $power
 
     # Start your launcher
     bindsym $mod+d exec $menu
@@ -240,32 +247,35 @@ bindsym $mod+r mode "resize"
 # Status Bar:
 #
 # Read `man 5 sway-bar` for more information about this section.
-bar {
-    position top
-
-    # When the status_command prints a new line to stdout, swaybar updates.
-    # The default just shows the current date and time.
-    # status_command while date +'%d/%m/%Y %H:%M:%S'; do sleep 1; done
-
-    # status_command while /usr/lib/update-notifier/apt-check --human-readable | head -1; do sleep 60 * 15; done
-
-    swaybar_command waybar
-    #
-    # colors {
-    #     statusline #ffffff
-    #     background #323232
-    # }
-}
+# bar {
+#     position top
+#
+#     # When the status_command prints a new line to stdout, swaybar updates.
+#     # The default just shows the current date and time.
+#     # status_command while date +'%d/%m/%Y %H:%M:%S'; do sleep 1; done
+#
+#     # status_command while /usr/lib/update-notifier/apt-check --human-readable | head -1; do sleep 60 * 15; done
+#
+#     swaybar_command waybar
+#     #
+#     # colors {
+#     #     statusline #ffffff
+#     #     background #323232
+#     # }
+# }
 
 include /etc/sway/config.d/*
 
-workspace 1 output DP-1
-workspace 2 output HDMI-A-1
-workspace 3 output DP-1
-workspace 4 output HDMI-A-1
-workspace 5 output DP-1
-workspace 6 output HDMI-A-1
-workspace 7 output DP-1
-workspace 8 output HDMI-A-1
-workspace 9 output DP-1
-workspace 10 output HDMI-A-1
+workspace 1 output HDMI-A-1
+workspace 2 output DP-3
+workspace 3 output HDMI-A-1
+workspace 4 output DP-3
+workspace 5 output HDMI-A-1
+workspace 6 output DP-3
+workspace 7 output HDMI-A-1
+workspace 8 output DP-3
+workspace 9 output HDMI-A-1
+workspace 10 output DP-3
+workspace 11 output DP-2
+
+include ~/.config/sway/noctalia

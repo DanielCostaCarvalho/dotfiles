@@ -16,7 +16,7 @@
 	],
 	"modules-center": ["hyprland/window", "sway/window"],
 	"modules-right": [
-		"mpd",
+		// "mpd",
 		"pulseaudio",
 		"custom/notification",
 		"idle_inhibitor",

@@ -166,3 +166,5 @@ esac
 . "$HOME/.atuin/bin/env"
 
 eval "$(atuin init zsh)"
+
+. "$HOME/.config/laravel-cli/env.sh"

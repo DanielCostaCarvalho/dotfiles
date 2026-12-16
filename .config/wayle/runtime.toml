@@ -17,6 +17,7 @@ right = [
     "volume",
     "ram",
     "cpu",
+    "systray",
     "clock",
 ]
 
@@ -34,13 +35,30 @@ blue = "#1e66f5"
 
 [modules.clock]
 format = "%H:%M %d/%m/%Y"
+dropdown-show-seconds = true
 
 [modules.hyprland-workspaces]
 workspace-padding = 1.0
 
+[modules.hyprsunset]
+temperature = 4000
+
+[modules.media]
+label-show = false
+
+[modules.notifications]
+popup-position = "top-left"
+
 [modules.ram]
-format = "{{ used_gib }}GiB/{{available_gib}}GiB"
+format = "{{ used_gib }}GiB/{{total_gib}}GiB"
 
 [modules.volume]
 scroll-up = "wayle audio output-volume +1"
 scroll-down = "wayle audio output-volume -1"
+
+[modules.weather]
+location = "Vitória da Conquista"
+
+[osd]
+position = "top-right"
+margin = 10.0

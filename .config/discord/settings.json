@@ -3,14 +3,20 @@
   "offloadAdmControls": true,
   "chromiumSwitches": {},
   "SKIP_HOST_UPDATE": true,
-  "IS_MAXIMIZED": false,
+  "IS_MAXIMIZED": true,
   "IS_MINIMIZED": false,
   "enableHardwareAcceleration": true,
   "WINDOW_BOUNDS": {
-    "x": 1921,
-    "y": 42,
+    "x": 1,
+    "y": 44,
     "width": 1918,
-    "height": 1037
+    "height": 1035
   },
-  "asyncVideoInputDeviceInit": false
+  "asyncVideoInputDeviceInit": false,
+  "enableLibOpenH264Electron": false,
+  "openH264Enabled": true,
+  "DESKTOP_TTI_DNSTCP_WARMUP": true,
+  "DESKTOP_TTI_EARLY_UPDATE_CHECK": true,
+  "DESKTOP_TTI_REMOVE_V8_CACHE_CLEAR": false,
+  "DESKTOP_TTI_SPLASH_USE_WEBP": true
 }

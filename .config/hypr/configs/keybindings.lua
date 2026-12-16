@@ -6,8 +6,11 @@
 
 local terminal = "GTK_IM_MODULE=simple ghostty"
 local fileManager = "nautilus"
-local menu = "wofi --show drun"
-local powerMenu = "$HOME/.config/hypr/scripts/wofi-power.sh"
+-- local menu = "wofi --show drun"
+-- local powerMenu = "$HOME/.config/hypr/scripts/wofi-power.sh"
+
+local menu = "noctalia msg panel-toggle launcher"
+local powerMenu = "noctalia msg panel-toggle session"
 
 local mainMod = "SUPER" -- Sets "Windows" key as main modifier
 

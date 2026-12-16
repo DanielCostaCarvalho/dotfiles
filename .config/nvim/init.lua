@@ -49,7 +49,7 @@ vim.opt.rtp:prepend(lazypath)
 
 require("lazy").setup({
   "nvim-lua/plenary.nvim",
-  { "ahmedkhalf/project.nvim",   config = true,  name = "project_nvim" }, -- manage projects
+  { "DrKJeff16/project.nvim",    config = true }, -- manage projects
   "LunarVim/bigfile.nvim",
   -- Telescope
   {
@@ -81,18 +81,54 @@ require("lazy").setup({
       -- "rcarriga/nvim-notify",
     },
   },
-  "nvim-treesitter/nvim-treesitter",
   {
-    "catppuccin/nvim",
-    name = "catppuccin",
-    priority = 1000,
+    "nvim-treesitter/nvim-treesitter",
+    build = ":TSUpdate",
+    branch = "main",
+    lazy = false,
+    opts = {
+      ensure_installed = {
+        "html",
+        "javascript",
+        "tsx",
+        "typescript",
+        "elixir",
+        "go",
+        "json",
+        "lua",
+        "markdown",
+        "markdown_inline",
+        "php",
+        "phpdoc",
+        "regex",
+        "blade",
+        "vimdoc",
+        "yaml",
+        "sql",
+      },
+      highlight = { enable = true },
+    },
   },
   {
-    "folke/tokyonight.nvim",
+    "RRethy/base16-nvim",
     lazy = false,
     priority = 1000,
-    opts = {},
+    config = function()
+      local ok, matugen = pcall(require, 'matugen')
+      if ok then matugen.setup() end
+    end,
   },
+  -- {
+  --   "catppuccin/nvim",
+  --   name = "catppuccin",
+  --   priority = 1000,
+  -- },
+  -- {
+  --   "folke/tokyonight.nvim",
+  --   lazy = false,
+  --   priority = 1000,
+  --   opts = {},
+  -- },
   {
     "nvim-lualine/lualine.nvim",
     opts = {
@@ -407,7 +443,7 @@ require("lazy").setup({
           null_ls.builtins.formatting.gofmt,
         },
         on_attach = function(client, bufnr)
-          if client.supports_method("textDocument/formatting") then
+          if client:supports_method("textDocument/formatting") then
             vim.api.nvim_clear_autocmds({ group = augroup, buffer = bufnr })
             vim.api.nvim_create_autocmd("BufWritePost", {
               group = augroup,
@@ -444,16 +480,19 @@ require("lazy").setup({
             auto_insert = false,
           },
         },
+        menu = {
+          draw = {
+            columns = {
+              { "label",     "label_description", gap = 1 },
+              { "kind_icon", "kind" }
+            },
+          },
+
+        }
       },
       keymap = {
         preset = "default",
         ["<Enter>"] = { "accept", "fallback" },
-      },
-      draw = {
-        columns = {
-          { "label",     "label_description", gap = 1 },
-          { "kind_icon", "kind" }
-        },
       },
       sources = {
         default = { 'lsp', 'path', 'snippets', 'buffer', 'minuet' },
@@ -508,15 +547,42 @@ require("lazy").setup({
           openai_fim_compatible = {
             -- For Windows users, TERM may not be present in environment variables.
             -- Consider using APPDATA instead.
-            api_key = function() return 'sk-xxxx' end,
-            name = 'Ollama',
-            end_point = 'http://localhost:11434/v1/completions',
-            model = "qwen2.5-coder:1.5b",
+            api_key = 'TERM',
+            name = 'Llama.cpp',
+            end_point = 'http://localhost:8080/v1/completions',
+            -- The model is set by the llama-cpp server and cannot be altered
+            -- post-launch.
+            model = 'Qwen/Qwen2.5-Coder-3B-Instruct-GGUF:Q8_0',
             optional = {
               max_tokens = 56,
               top_p = 0.9,
             },
+            -- Llama.cpp does not support the `suffix` option in FIM completion.
+            -- Therefore, we must disable it and manually populate the special
+            -- tokens required for FIM completion.
+            template = {
+              prompt = function(context_before_cursor, context_after_cursor, _)
+                return '<|fim_prefix|>'
+                    .. context_before_cursor
+                    .. '<|fim_suffix|>'
+                    .. context_after_cursor
+                    .. '<|fim_middle|>'
+              end,
+              suffix = false,
+            },
           },
+          -- openai_fim_compatible = {
+          --   -- For Windows users, TERM may not be present in environment variables.
+          --   -- Consider using APPDATA instead.
+          --   api_key = function() return 'sk-xxxx' end,
+          --   name = 'Ollama',
+          --   end_point = 'http://localhost:11434/v1/completions',
+          --   model = "qwen2.5-coder:1.5b",
+          --   optional = {
+          --     max_tokens = 56,
+          --     top_p = 0.9,
+          --   },
+          -- },
         },
       }
     end,
@@ -640,7 +706,7 @@ require("lazy").setup({
   },
 })
 
-vim.cmd.colorscheme("catppuccin-latte")
+-- vim.cmd.colorscheme("catppuccin-latte")
 
 vim.keymap.set("x", "<leader>x", [["_d]])
 vim.keymap.set("x", "<leader>p", [["_dP]])
@@ -1134,16 +1200,10 @@ vim.api.nvim_create_autocmd("CursorHold", {
 })
 
 vim.filetype.add({ extension = { p8 = "p8" } })
-
-local parser_config = require("nvim-treesitter.parsers").get_parser_configs()
-parser_config.blade = {
-  install_info = {
-    url = "https://github.com/EmranMR/tree-sitter-blade",
-    files = { "src/parser.c" },
-    branch = "main",
-  },
-  filetype = "blade",
-}
+vim.api.nvim_create_autocmd('FileType', {
+  pattern = { 'blade' },
+  callback = function() vim.treesitter.start() end,
+})
 vim.treesitter.language.register("lua", "p8")
 vim.env.ZK_NOTEBOOK_DIR = os.getenv("HOME") .. "/arquivos/zk"
 vim.env.ZK_NOTEBOOK_DIR = os.getenv("HOME") .. "/arquivos/zk"
